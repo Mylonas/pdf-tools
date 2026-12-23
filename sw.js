@@ -3,14 +3,14 @@
    cached app.js. skipWaiting()+clients.claim() make the new SW take over
    promptly, so a second reload after a deploy serves the new assets. */
 'use strict';
-var VERSION = 'v10';
+var VERSION = 'v11';
 var CACHE = 'meldpdf-' + VERSION;      // precache + same-origin runtime
 var RUNTIME = 'meldpdf-cdn-' + VERSION; // cross-origin engines (tesseract/qpdf)
 
 /* Core assets + every page (clean URLs, as served by Cloudflare Pages). */
 var CORE = [
   '/', '/manifest.json',
-  '/app.js?v=9', '/theme.js', '/style.css',
+  '/app.js?v=10', '/theme.js', '/style.css',
   '/vendor/pdf-lib.min.js', '/vendor/pdf.min.js', '/vendor/pdf.worker.min.js',
   '/vendor/fflate.min.js', '/vendor/docx.min.js',
   '/icon-192.png', '/icon-512.png',
