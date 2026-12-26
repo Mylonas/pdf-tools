@@ -24,6 +24,13 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Check cache-busting (?v=, precache, VERSION)
+        env:
+          BEFORE: ${{ github.event.before }}
+        run: node scripts/check-assets.mjs "$BEFORE"
 
       - name: Stage deployable files
         run: |

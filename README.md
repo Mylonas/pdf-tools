@@ -28,3 +28,11 @@ A free, **100% client-side** PDF toolkit — files never leave the browser. No s
 - Two tools lazy-load a heavier engine from jsDelivr **only when used**: [tesseract.js](https://tesseract.projectnaptha.com/) (OCR) and [qpdf-wasm](https://github.com/neslinesli93/qpdf-wasm) (password protect/unlock). The engine downloads; the user's file is still processed entirely in-browser and never uploaded.
 
 Deploy to any static host (Cloudflare Pages).
+
+## Pre-deploy check
+
+`node scripts/check-assets.mjs` fails if a page's `app.js?v=` differs from the
+`sw.js` precache, a precached file is missing, or `app.js`, `theme.js` or
+`style.css` changed without a `VERSION` bump (compared with the previous commit,
+or with the revision given as an argument). It runs in `deploy.yml` before
+every deployment.
